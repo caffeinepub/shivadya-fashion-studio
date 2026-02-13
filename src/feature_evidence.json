@@ -1,0 +1,68 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-customer-facing-cart-section-that-lets-users-select-products-from-the-catalogue-and-view-the-selected-items-in-a-cart-style-page-showing-each-product-s-photo-name-and-price-display-only",
+      "featureTitle": "Add a customer-facing “Cart” section that lets users select products from the catalogue and view the selected items in a cart-style page showing each product’s photo, name, and price (display-only).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx",
+        "frontend/src/features/cart/useCart.ts",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-demo-order-flow-from-the-cart-that-simulates-ordering-by-submitting-an-inquiry-to-the-backend-no-payments-checkout-the-order-submission-must-require-internet-identity-sign-in-and-the-submitted-inquiry-must-include-enough-detail-for-admins-to-understand-which-products-were-ordered",
+      "featureTitle": "Implement a demo “Order” flow from the cart that simulates ordering by submitting an inquiry to the backend (no payments/checkout). The order submission must require Internet Identity sign-in, and the submitted inquiry must include enough detail for admins to understand which products were ordered.",
+      "files": [
+        "frontend/src/features/inquiries/useSubmitInquiry.ts",
+        "frontend/src/pages/CartPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-demo-clothing-product-images-as-static-frontend-assets-and-use-them-in-the-seeded-demo-products-image-url-lists",
+      "featureTitle": "Add generated demo clothing product images as static frontend assets and use them in the seeded demo products’ image URL lists.",
+      "files": [
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

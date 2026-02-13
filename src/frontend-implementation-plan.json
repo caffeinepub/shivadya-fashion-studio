@@ -1,0 +1,128 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cart page with persistent cart, demo order via inquiries, and generated demo product images",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Add a customer-facing Cart page with persistent cart state, add/remove/clear actions, and item list showing photo/name/price.",
+      "acceptanceCriteria": [
+        "A new route/page exists for the cart (e.g., /cart) and is reachable from the main navigation.",
+        "Users can add a product to the cart from at least the Product Detail page (and optionally from the catalogue grid).",
+        "The cart page lists selected products and includes a thumbnail image (product.images[0] fallbacking to the existing placeholder), product name, and price (if price > 0).",
+        "Users can remove items from the cart and clear the cart.",
+        "Cart contents persist across page reloads (e.g., via localStorage)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/cart/useCart.ts",
+          "operation": "create",
+          "description": "Implement a cart state hook (add/remove/clear, quantities if desired) with localStorage persistence and safe hydration for page reloads."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create the /cart page UI rendering cart items with thumbnail (prefer product.images[0], fallback to existing placeholder asset), name, and price (only if > 0), plus remove-item and clear-cart actions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new CartPage into the router with a /cart route so it is navigable."
+        },
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Add a Cart link to both desktop and mobile navigation so /cart is reachable from the main navigation."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Add an “Add to Cart” action that uses the cart hook to add the current product to the cart (ensuring at least Product Detail supports adding)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement a demo Place Demo Order flow from the cart that requires Internet Identity sign-in and submits a detailed inquiry message listing the cart contents, then clears the cart on success.",
+      "acceptanceCriteria": [
+        "If the user is not signed in, the cart’s “Place Demo Order” action prompts the user to sign in (using the existing RequireAuth pattern).",
+        "When placing a demo order, the app submits inquiry data to the backend using the existing inquiries mechanism (or a new dedicated backend method), and the resulting inquiry is visible in the Admin → Inquiries view.",
+        "The inquiry message clearly lists all cart items (at minimum product names and IDs), plus any optional user-entered note.",
+        "After successful submission, the cart is cleared and the UI shows a success confirmation state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Use the authorization component’s existing RequireAuth pattern (RequireAuth component) to gate the “Place Demo Order” action; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Implement demo order submission using the existing inquiries mechanism (useSubmitInquiry): build an inquiry message that enumerates all cart items (at minimum product names + IDs) and appends an optional user note; submit it under a stable productId (e.g., first cart item id) so it appears in Admin → Inquiries; on success clear the cart and show an in-page success confirmation state."
+        },
+        {
+          "path": "frontend/src/features/inquiries/useSubmitInquiry.ts",
+          "operation": "modify",
+          "description": "Ensure the inquiry submission hook supports the cart demo-order usage (e.g., accepts long multi-item messages reliably and surfaces errors clearly to the caller UI)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add generated demo clothing images as static assets and ensure product cards, product detail, and cart render them with placeholder fallback.",
+      "acceptanceCriteria": [
+        "New demo clothing images are present in frontend/public/assets/generated with the exact filenames specified in imageRequirements.required.",
+        "Seeded demo products reference these images via /assets/generated/<filename>.",
+        "Product cards, product detail image area, and the new cart page correctly render these images (with existing placeholder fallback when missing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/demo-sari-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-sari-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/demo-kurta-set-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-kurta-set-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/demo-lehenga-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-lehenga-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/demo-dress-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-dress-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/demo-coord-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-coord-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/demo-dupatta-01.dim_800x800.png",
+          "operation": "create",
+          "description": "Add the generated demo image asset required by imageRequirements: frontend/public/assets/generated/demo-dupatta-01.dim_800x800.png."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Confirm the product card image rendering correctly uses product.images[0] and falls back to the existing placeholder when missing, so seeded demo image URLs render as expected."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Confirm the product detail image area correctly renders product.images (including demo generated image URLs) and falls back to the existing placeholder when missing."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the cart item thumbnail renders demo generated image URLs when present and falls back to the existing placeholder when missing."
+        }
+      ]
+    }
+  ]
+}

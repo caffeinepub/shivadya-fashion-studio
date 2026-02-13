@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a mobile/online shopping-style catalogue app for Shivadya Fashion Studio where customers can browse products and contact the studio, now extended to include a cart-style section showing selected items with product photos and a demo “order” flow (likely implemented as an inquiry/submit request), plus seeded demo clothing products/photos for demonstration.",
+  "architectural_notes": [
+    "No payment gateway/checkout: app is browse + contact only.",
+    "Cart/demo ordering requested by user (scope expansion beyond browse+contact); clarify whether this remains inquiry-only or becomes full checkout later."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Editorial product photo of an elegant sari laid flat on a neutral warm background (demo-sari-01.dim_800x800.png)\n- Editorial product photo of a contemporary kurta set on a neutral warm background (demo-kurta-set-01.dim_800x800.png)\n- Editorial product photo of a lehenga set on a neutral warm background (demo-lehenga-01.dim_800x800.png)\n- Editorial product photo of a formal dress on a neutral warm background (demo-dress-01.dim_800x800.png)\n- Editorial product photo of a casual co-ord set on a neutral warm background (demo-coord-01.dim_800x800.png)\n- Editorial product photo of a dupatta/scarf styled on a neutral warm background (demo-dupatta-01.dim_800x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-customer-facing-web-app-branded-as-shivadya-fashion-studio-that-lets-signed-in-users-browse-a-fashion-product-catalogue-no-checkout-purchasing-including-product-list-and-product-detail-pages-with-images-and-descriptions",
+      "title": "Create a customer-facing web app branded as “Shivadya Fashion Studio” that lets signed-in users browse a fashion product catalogue (no checkout/purchasing), including product list and product detail pages with images and descriptions.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-customer-user-accounts-using-internet-identity-sign-in-sign-out-and-require-sign-in-before-users-can-submit-product-inquiries-via-the-contact-flow",
+      "title": "Implement customer user accounts using Internet Identity sign-in/sign-out, and require sign-in before users can submit product inquiries via the contact flow.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-inquiry-flow-from-product-detail-pages-that-lets-a-signed-in-user-submit-an-inquiry-message-about-a-specific-product-store-the-inquiry-in-the-backend-so-it-can-be-reviewed-in-the-admin-panel",
+      "title": "Add a “Contact / Inquiry” flow from product detail pages that lets a signed-in user submit an inquiry message about a specific product; store the inquiry in the backend so it can be reviewed in the admin panel.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-panel-that-allows-admins-to-add-edit-and-delete-products-including-product-name-description-price-display-only-category-and-image-url-s",
+      "title": "Build an admin panel that allows admins to add, edit, and delete products, including product name, description, price (display-only), category, and image URL(s).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-admin-authorization-only-approved-admin-principals-can-access-admin-ui-and-perform-admin-backend-operations-product-management-and-inquiry-review",
+      "title": "Add admin authorization: only approved admin principals can access admin UI and perform admin backend operations (product management and inquiry review).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-the-admin-panel-add-an-inquiries-view-that-lists-submitted-inquiries-with-product-reference-message-user-principal-and-timestamp-and-supports-marking-inquiries-as-resolved-archived",
+      "title": "In the admin panel, add an “Inquiries” view that lists submitted inquiries with product reference, message, user principal, and timestamp, and supports marking inquiries as resolved/archived.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-for-a-fashion-studio-catalogue-e-g-warm-neutrals-elegant-serif-clean-sans-typography-spacious-layout-editorial-style-product-grid-and-enforce-it-consistently-across-customer-and-admin-experiences-excluding-read-only-ui-component-sources",
+      "title": "Apply a coherent visual theme for a fashion studio catalogue (e.g., warm neutrals, elegant serif + clean sans typography, spacious layout, editorial-style product grid) and enforce it consistently across customer and admin experiences (excluding read-only UI component sources).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-brand-assets-logo-and-a-simple-hero-banner-image-and-render-them-in-the-ui-store-in-frontend-public-assets-generated-do-not-serve-via-backend",
+      "title": "Add generated static brand assets (logo and a simple hero/banner image) and render them in the UI (store in frontend/public/assets/generated; do not serve via backend).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-customer-facing-cart-section-that-lets-users-select-products-from-the-catalogue-and-view-the-selected-items-in-a-cart-style-page-showing-each-product-s-photo-name-and-price-display-only",
+      "title": "Add a customer-facing “Cart” section that lets users select products from the catalogue and view the selected items in a cart-style page showing each product’s photo, name, and price (display-only).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-demo-order-flow-from-the-cart-that-simulates-ordering-by-submitting-an-inquiry-to-the-backend-no-payments-checkout-the-order-submission-must-require-internet-identity-sign-in-and-the-submitted-inquiry-must-include-enough-detail-for-admins-to-understand-which-products-were-ordered",
+      "title": "Implement a demo “Order” flow from the cart that simulates ordering by submitting an inquiry to the backend (no payments/checkout). The order submission must require Internet Identity sign-in, and the submitted inquiry must include enough detail for admins to understand which products were ordered.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-demo-clothing-product-images-as-static-frontend-assets-and-use-them-in-the-seeded-demo-products-image-url-lists",
+      "title": "Add generated demo clothing product images as static frontend assets and use them in the seeded demo products’ image URL lists.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Customer-facing catalogue app for Shivadya Fashion Studio (browse products with descriptions, no checkout)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Contact flow for customers to reach the studio from the app (inquiry/contact instead of purchase)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Admin panel to add/edit/delete products, including descriptions (and related catalogue data)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Customer user accounts (authentication) for the app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend data models and APIs for products, categories (if used), and inquiries, including stable persistence across canister upgrades where applicable.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add a cart-style section to the customer app that can display selected products including their photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Seed the app with demo clothing products and product photos so the catalogue/cart can be demonstrated",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add a demo “order” flow from the cart (submit an order/inquiry request) to simulate ordering without full payment integration",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Seed the app with a set of demo clothing products in the backend so the catalogue and cart can be demonstrated with product photos.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Shivadya Fashion Studio",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,119 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T05:23:24.888Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 4,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Add a customer-facing “Cart” section that lets users select products from the catalogue and view the selected items in a cart-style page showing each product’s photo, name, and price (display-only).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/cart/useCart.ts",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppHeader.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/cart/useCart.ts",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/AppHeader.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement a demo “Order” flow from the cart that simulates ordering by submitting an inquiry to the backend (no payments/checkout). The order submission must require Internet Identity sign-in, and the submitted inquiry must include enough detail for admins to understand which products were ordered.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/features/inquiries/useSubmitInquiry.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/pages/CartPage.tsx",
+          "frontend/src/features/inquiries/useSubmitInquiry.ts"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Seed the app with a set of demo clothing products in the backend so the catalogue and cart can be demonstrated with product photos.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add generated demo clothing product images as static frontend assets and use them in the seeded demo products’ image URL lists.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/demo-sari-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-kurta-set-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-lehenga-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-dress-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-coord-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-dupatta-01.dim_800x800.png",
+          "frontend/src/components/ProductCard.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/pages/CartPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/demo-sari-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-kurta-set-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-lehenga-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-dress-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-coord-01.dim_800x800.png",
+          "frontend/public/assets/generated/demo-dupatta-01.dim_800x800.png",
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/pages/CartPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/demo-coord-01.dim_800x800.png",
+    "frontend/public/assets/generated/demo-dress-01.dim_800x800.png",
+    "frontend/public/assets/generated/demo-dupatta-01.dim_800x800.png",
+    "frontend/public/assets/generated/demo-kurta-set-01.dim_800x800.png",
+    "frontend/public/assets/generated/demo-lehenga-01.dim_800x800.png",
+    "frontend/public/assets/generated/demo-sari-01.dim_800x800.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AppHeader.tsx",
+    "frontend/src/components/Inquiries/InquiryForm.tsx",
+    "frontend/src/components/admin/InquiryDetailPanel.tsx",
+    "frontend/src/components/admin/OrderDetailPanel.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/cart/useCart.ts",
+    "frontend/src/features/inquiries/useAdminInquiries.ts",
+    "frontend/src/features/inquiries/useSubmitInquiry.ts",
+    "frontend/src/features/orders/useOrders.ts",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/pages/admin/AdminInquiriesPage.tsx",
+    "frontend/src/pages/admin/AdminLayout.tsx",
+    "frontend/src/pages/admin/AdminOrdersPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

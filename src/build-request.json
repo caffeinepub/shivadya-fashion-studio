@@ -1,0 +1,111 @@
+{
+  "kind": "build_request",
+  "title": "Add cart-style section with product photos and demo order (inquiry) flow + seed demo clothing products",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Add a customer-facing “Cart” section that lets users select products from the catalogue and view the selected items in a cart-style page showing each product’s photo, name, and price (display-only).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent-15",
+          "msg-recent-16",
+          "msg-recent-18",
+          "msg-recent-19"
+        ],
+        "quotes": [
+          "I want to add my product photos in the cart section",
+          "Implement this  and add some clothes photos so for demo we can order them and show that",
+          "Yessssssss very nice , start"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new route/page exists for the cart (e.g., /cart) and is reachable from the main navigation.",
+        "Users can add a product to the cart from at least the Product Detail page (and optionally from the catalogue grid).",
+        "The cart page lists selected products and includes a thumbnail image (product.images[0] fallbacking to the existing placeholder), product name, and price (if price > 0).",
+        "Users can remove items from the cart and clear the cart.",
+        "Cart contents persist across page reloads (e.g., via localStorage)."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement a demo “Order” flow from the cart that simulates ordering by submitting an inquiry to the backend (no payments/checkout). The order submission must require Internet Identity sign-in, and the submitted inquiry must include enough detail for admins to understand which products were ordered.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-recent-16",
+          "msg-recent-18",
+          "msg-recent-19"
+        ],
+        "quotes": [
+          "Implement this  and add some clothes photos so for demo we can order them and show that",
+          "Yessssssss very nice , start"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the user is not signed in, the cart’s “Place Demo Order” action prompts the user to sign in (using the existing RequireAuth pattern).",
+        "When placing a demo order, the app submits inquiry data to the backend using the existing inquiries mechanism (or a new dedicated backend method), and the resulting inquiry is visible in the Admin → Inquiries view.",
+        "The inquiry message clearly lists all cart items (at minimum product names and IDs), plus any optional user-entered note.",
+        "After successful submission, the cart is cleared and the UI shows a success confirmation state."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Seed the app with a set of demo clothing products in the backend so the catalogue and cart can be demonstrated with product photos.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-recent-16"
+        ],
+        "quotes": [
+          "Implement this  and add some clothes photos so for demo we can order them and show that"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is an admin-only, idempotent backend method to seed demo products (does not create duplicates when called multiple times).",
+        "Seeded demo products include realistic clothing names, descriptions, categories, display-only prices, and image URLs pointing to static frontend assets under /assets/generated/....",
+        "After seeding, the existing Catalogue page displays the demo products without requiring manual admin entry."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add generated demo clothing product images as static frontend assets and use them in the seeded demo products’ image URL lists.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-recent-16"
+        ],
+        "quotes": [
+          "add some clothes photos so for demo we can order them and show that"
+        ]
+      },
+      "acceptanceCriteria": [
+        "New demo clothing images are present in frontend/public/assets/generated with the exact filenames specified in imageRequirements.required.",
+        "Seeded demo products reference these images via /assets/generated/<filename>.",
+        "Product cards, product detail image area, and the new cart page correctly render these images (with existing placeholder fallback when missing)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo.",
+    "Do not edit files under frontend/src/components/ui or any other immutable paths listed in SYSTEM_CONTEXT.",
+    "No real payments/checkout; the “order” flow must remain a demo simulation using inquiries/contact-style submission."
+  ],
+  "nonGoals": [
+    "Implementing payment processing, shipping, taxes, coupons, or a true e-commerce checkout.",
+    "Integrating third-party authentication providers (only Internet Identity).",
+    "Adding real-time updates (no WebSockets)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Editorial product photo of an elegant sari laid flat on a neutral warm background (demo-sari-01.dim_800x800.png)",
+      "Editorial product photo of a contemporary kurta set on a neutral warm background (demo-kurta-set-01.dim_800x800.png)",
+      "Editorial product photo of a lehenga set on a neutral warm background (demo-lehenga-01.dim_800x800.png)",
+      "Editorial product photo of a formal dress on a neutral warm background (demo-dress-01.dim_800x800.png)",
+      "Editorial product photo of a casual co-ord set on a neutral warm background (demo-coord-01.dim_800x800.png)",
+      "Editorial product photo of a dupatta/scarf styled on a neutral warm background (demo-dupatta-01.dim_800x800.png)"
+    ],
+    "edits": []
+  }
+}
